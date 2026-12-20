@@ -400,4 +400,71 @@ h2 {
     height: 260px;
   }
 
+} /* PRODUCT CARDS */
+
+.product-card {
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--cream);
+}
+
+.product-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.product-details {
+  padding: 22px;
+}
+
+.product-category {
+  color: var(--dark-gold);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.product-details h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  color: var(--cocoa);
+  margin-bottom: 10px;
+}
+
+.product-details > p:not(.product-category):not(.product-price) {
+  color: var(--brown);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.product-price {
+  color: var(--cocoa);
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.product-order {
+  display: inline-block;
+  background: var(--cocoa);
+  color: var(--white);
+  padding: 12px 18px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.3s ease;
+}
+
+.product-order:hover {
+  background: var(--dark-gold);
+}
+
+@media (max-width: 600px) {
+  .product-card img {
+    height: 230px;
+  }
 }
