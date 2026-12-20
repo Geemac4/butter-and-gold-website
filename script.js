@@ -4,6 +4,25 @@ document.addEventListener("DOMContentLoaded", function () {
     const target = link.getAttribute("data-page-link");
     if (target === currentPage) link.classList.add("active");
   });
+
+  const menuButton = document.querySelector(".menu-toggle");
+  const mainNav = document.getElementById("primary-navigation");
+  if (menuButton && mainNav) {
+    menuButton.addEventListener("click", function () {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      mainNav.classList.toggle("is-open", !isOpen);
+    });
+
+    mainNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+        mainNav.classList.remove("is-open");
+      });
+    });
+  }
   const year = document.getElementById("current-year");
   if (year) year.textContent = new Date().getFullYear();
 
