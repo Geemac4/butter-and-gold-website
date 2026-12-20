@@ -36,3 +36,34 @@ content:
           - name: featured
             label: Feature on Website
             type: boolean
+
+  - name: site
+    label: Business Information
+    type: file
+    path: content/site.json
+    fields:
+      - name: business_name
+        label: Business Name
+        type: string
+        required: true
+      - name: descriptor
+        label: Business Type
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: description
+        label: Business Description
+        type: text
+      - name: phone
+        label: Phone Number
+        type: string
+      - name: whatsapp
+        label: WhatsApp Number
+        type: string
+      - name: address
+        label: Business Address
+        type: string
+      - name: opening_hours
+        label: Opening Hours
+        type: string
