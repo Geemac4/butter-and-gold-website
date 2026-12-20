@@ -145,6 +145,67 @@ document.addEventListener("DOMContentLoaded", function () {
     if (metaDescription && description) metaDescription.content = description;
   }
 
+  function updateVisualIdentity(site) {
+    const root = document.documentElement;
+    const colourMap = {
+      "--gold": site.primary_color,
+      "--dark-gold": site.primary_color,
+      "--cocoa": site.secondary_color,
+      "--ivory": site.background_color,
+      "--white": site.background_color,
+      "--brown": site.text_color
+    };
+    Object.keys(colourMap).forEach(function (variable) {
+      const value = colourMap[variable];
+      if (value && /^#[0-9a-fA-F]{6}$/.test(value)) {
+        root.style.setProperty(variable, value);
+      }
+    });
+
+    ["header-logo", "footer-logo"].forEach(function (id) {
+      const logo = document.getElementById(id);
+      if (logo) {
+        if (site.logo) {
+          logo.src = site.logo;
+          logo.hidden = false;
+        } else {
+          logo.hidden = true;
+        }
+      }
+    });
+
+    const heroPhoto = document.getElementById("hero-photo");
+    if (heroPhoto && site.hero_image) heroPhoto.src = site.hero_image;
+
+    const gallery = document.getElementById("gallery-grid");
+    if (gallery && Array.isArray(site.gallery_images) && site.gallery_images.length) {
+      gallery.replaceChildren();
+      site.gallery_images.forEach(function (item) {
+        if (!item || !item.image) return;
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = item.alt || "Business gallery photograph";
+        image.loading = "lazy";
+        gallery.appendChild(image);
+      });
+    }
+
+    const social = document.getElementById("social-links");
+    if (social) {
+      social.replaceChildren();
+      (Array.isArray(site.social_links) ? site.social_links : []).forEach(function (item) {
+        if (!item || !item.platform || !item.url) return;
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.textContent = item.platform;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        social.appendChild(link);
+      });
+      social.hidden = social.childElementCount === 0;
+    }
+  }
+
   function updateContactDetails(site) {
     const whatsappNumber = getWhatsAppNumber(site.whatsapp || site.phone);
     const contactLink = document.getElementById("contact-whatsapp");
@@ -193,6 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
     .then(function (site) {
       businessInfo = Object.assign(businessInfo, site || {});
       updateBusinessBranding(businessInfo);
+      updateVisualIdentity(businessInfo);
       updateContactDetails(businessInfo);
 
       const profile = document.getElementById("business-profile-details");
