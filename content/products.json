@@ -31,15 +31,6 @@
       "description": "Beautiful red velvet cupcakes topped with cream cheese frosting.",
       "price": 4000,
       "featured": true
-    },
-    {
-      "id": "Test-product",
-      "name": "New arrivals",
-      "category": "Classic",
-      "description": "Our classic new arrivals",
-      "price": 50000,
-      "image": "/uploads/IMG_20261127_085352_552.jpg",
-      "featured": false
     }
   ]
 }
