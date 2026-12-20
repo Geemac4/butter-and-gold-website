@@ -6,5 +6,13 @@
   "phone": "08165309794",
   "whatsapp": "08165309794",
   "address": "Owerri, Imo State, Nigeria",
-  "opening_hours": "7:am to 10pm"
+  "opening_hours": "7:am to 10pm",
+  "logo": "",
+  "primary_color": "#c5a36a",
+  "secondary_color": "#38271f",
+  "background_color": "#f8f4eb",
+  "text_color": "#38271f",
+  "hero_image": "",
+  "gallery_images": [],
+  "social_links": []
 }
