@@ -79,3 +79,44 @@ content:
       - name: core_values
         label: Core Values
         type: text
+
+      - name: logo
+        label: Business Logo
+        type: image
+      - name: primary_color
+        label: Primary Brand Colour
+        type: string
+      - name: secondary_color
+        label: Secondary Brand Colour
+        type: string
+      - name: background_color
+        label: Website Background Colour
+        type: string
+      - name: text_color
+        label: Main Text Colour
+        type: string
+      - name: hero_image
+        label: Homepage Banner Photograph
+        type: image
+      - name: gallery_images
+        label: Gallery Photographs
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photograph
+            type: image
+          - name: alt
+            label: Image Description
+            type: string
+      - name: social_links
+        label: Social Media Links
+        type: object
+        list: true
+        fields:
+          - name: platform
+            label: Platform Name
+            type: string
+          - name: url
+            label: Profile URL
+            type: string
