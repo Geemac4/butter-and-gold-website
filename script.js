@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   function getWhatsAppNumber(number) {
-    let digits = String(number || "").replace(/\\D/g, "");
+    let digits = String(number || "").replace(/\D/g, "");
     if (digits.startsWith("0")) digits = "234" + digits.slice(1);
     else if (!digits.startsWith("234")) digits = "234" + digits;
     return digits;
@@ -104,6 +104,47 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   }
 
+  function updateBusinessBranding(site) {
+    const businessName = (site.business_name || "").trim();
+    const descriptor = (site.descriptor || "").trim();
+    const tagline = (site.tagline || "").trim();
+    const description = (site.description || "").trim();
+
+    if (businessName) {
+      document.querySelectorAll(".brand-name").forEach(function (element) {
+        element.textContent = businessName;
+      });
+      const footerName = document.getElementById("footer-business-name");
+      if (footerName) footerName.textContent = businessName;
+    }
+
+    if (descriptor) {
+      document.querySelectorAll(".brand-description").forEach(function (element) {
+        element.textContent = descriptor;
+      });
+    }
+
+    if (tagline) {
+      const heroTagline = document.getElementById("hero-tagline");
+      const footerTagline = document.getElementById("footer-tagline");
+      if (heroTagline) heroTagline.textContent = tagline;
+      if (footerTagline) footerTagline.textContent = tagline;
+    }
+
+    if (description) {
+      const heroDescription = document.getElementById("hero-description");
+      if (heroDescription) heroDescription.textContent = description;
+    }
+
+    const pageTitle = document.getElementById("page-title");
+    if (pageTitle && (businessName || descriptor)) {
+      pageTitle.textContent = [businessName, descriptor].filter(Boolean).join(" | ");
+    }
+
+    const metaDescription = document.getElementById("meta-description");
+    if (metaDescription && description) metaDescription.content = description;
+  }
+
   function updateContactDetails(site) {
     const whatsappNumber = getWhatsAppNumber(site.whatsapp || site.phone);
     const contactLink = document.getElementById("contact-whatsapp");
@@ -124,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (phoneElement) {
       if (site.phone) {
         const phoneLink = document.createElement("a");
-        phoneLink.href = "tel:" + String(site.phone).replace(/[^+\\d]/g, "");
+        phoneLink.href = "tel:" + String(site.phone).replace(/[^+\d]/g, "");
         phoneLink.textContent = site.phone;
         phoneElement.replaceChildren(phoneLink);
       } else {
@@ -141,6 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
     })
     .then(function (site) {
       businessInfo = Object.assign(businessInfo, site || {});
+      updateBusinessBranding(businessInfo);
       updateContactDetails(businessInfo);
 
       const profile = document.getElementById("business-profile-details");
