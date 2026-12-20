@@ -67,6 +67,43 @@ document.addEventListener("DOMContentLoaded", function () {
     return card;
   }
 
+
+  // Load optional business profile sections. Empty fields remain hidden.
+  fetch("content/site.json")
+    .then(function (response) {
+      if (!response.ok) throw new Error("Could not load business information.");
+      return response.json();
+    })
+    .then(function (site) {
+      const profile = document.getElementById("business-profile-details");
+      if (!profile) return;
+
+      [
+        ["about", "About Us"],
+        ["vision", "Our Vision"],
+        ["mission", "Our Mission"],
+        ["core_values", "Our Core Values"]
+      ].forEach(function (item) {
+        const value = (site[item[0]] || "").trim();
+        if (!value) return;
+
+        const block = document.createElement("div");
+        block.className = "business-profile-item";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item[1];
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = value;
+
+        block.append(heading, paragraph);
+        profile.appendChild(block);
+      });
+    })
+    .catch(function (error) {
+      console.error(error);
+    });
+
   fetch("content/products.json")
     .then(function (response) {
       if (!response.ok) throw new Error("Could not load the product catalogue.");
