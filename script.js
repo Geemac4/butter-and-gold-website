@@ -172,6 +172,16 @@ document.addEventListener("DOMContentLoaded", function () {
         phoneElement.hidden = true;
       }
     }
+
+    const hoursElement = document.getElementById("opening-hours");
+    if (hoursElement) {
+      if (site.opening_hours && String(site.opening_hours).trim()) {
+        hoursElement.textContent = "Opening Hours: " + String(site.opening_hours).trim();
+        hoursElement.hidden = false;
+      } else {
+        hoursElement.hidden = true;
+      }
+    }
   }
 
   // Load editable business information and optional profile sections.
