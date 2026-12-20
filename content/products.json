@@ -12,7 +12,7 @@
       "id": "chocolate-fudge-cake",
       "name": "Chocolate Fudge Cake",
       "category": "Celebration Cakes",
-      "description": "Rich chocolate cake layered with delicious chocolate frosting.",
+      "description": "Rich chocolate cake layered with delicious chocolate frosting. Yummy",
       "price": 30000,
       "featured": true
     },
@@ -29,7 +29,7 @@
       "name": "Red Velvet Cupcakes",
       "category": "Cupcakes",
       "description": "Beautiful red velvet cupcakes topped with cream cheese frosting.",
-      "price": 3500,
+      "price": 4000,
       "featured": true
     },
     {
