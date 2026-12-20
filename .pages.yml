@@ -67,3 +67,15 @@ content:
       - name: opening_hours
         label: Opening Hours
         type: string
+      - name: about
+        label: About Us
+        type: text
+      - name: vision
+        label: Vision
+        type: text
+      - name: mission
+        label: Mission
+        type: text
+      - name: core_values
+        label: Core Values
+        type: text
