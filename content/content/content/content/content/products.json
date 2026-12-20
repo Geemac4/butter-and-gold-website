@@ -1,0 +1,41 @@
+
+{
+  "products": [
+    {
+      "id": "classic-vanilla-cake",
+      "name": "Classic Vanilla Cake",
+      "category": "Celebration Cakes",
+      "description": "A soft, moist vanilla cake finished with smooth, creamy frosting.",
+      "price": 25000,
+      "image": "images/vanilla-cake.jpg",
+      "featured": true
+    },
+    {
+      "id": "chocolate-fudge-cake",
+      "name": "Chocolate Fudge Cake",
+      "category": "Celebration Cakes",
+      "description": "Rich chocolate cake layered with delicious chocolate frosting.",
+      "price": 30000,
+      "image": "images/chocolate-cake.jpg",
+      "featured": true
+    },
+    {
+      "id": "butter-croissants",
+      "name": "Butter Croissants",
+      "category": "Pastries",
+      "description": "Delicate, flaky pastries with a rich buttery taste.",
+      "price": 5000,
+      "image": "images/croissants.jpg",
+      "featured": true
+    },
+    {
+      "id": "red-velvet-cupcakes",
+      "name": "Red Velvet Cupcakes",
+      "category": "Cupcakes",
+      "description": "Beautiful red velvet cupcakes topped with cream cheese frosting.",
+      "price": 3500,
+      "image": "images/red-velvet-cupcakes.jpg",
+      "featured": false
+    }
+  ]
+}
