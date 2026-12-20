@@ -499,3 +499,30 @@ h2 {
   font-size: 14px;
   line-height: 1.7;
 }
+
+
+/* Editable business identity */
+.brand-logo {
+  width: auto;
+  max-width: 150px;
+  max-height: 58px;
+  object-fit: contain;
+}
+.site-footer .brand-logo {
+  margin: 0 auto;
+  max-height: 64px;
+}
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+  font-size: 12px;
+}
+.social-links a {
+  color: var(--gold);
+}
+[hidden] {
+  display: none !important;
+}
