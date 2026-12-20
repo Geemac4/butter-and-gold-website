@@ -83,18 +83,21 @@ content:
       - name: logo
         label: Business Logo
         type: image
-      - name: primary_color
-        label: Primary Brand Colour
-        type: string
-      - name: secondary_color
-        label: Secondary Brand Colour
-        type: string
-      - name: background_color
-        label: Website Background Colour
-        type: string
-      - name: text_color
-        label: Main Text Colour
-        type: string
+      - name: color_theme
+        label: Website Colour Theme
+        type: select
+        default: elegant
+        description: Choose a ready-made colour palette for the website.
+        options:
+          values:
+            - name: elegant
+              label: Elegant (Ivory, Champagne Gold & Cocoa)
+            - name: fresh
+              label: Fresh (Sage, Cream & Forest)
+            - name: bold
+              label: Bold (Navy, White & Gold)
+            - name: warm
+              label: Warm (Terracotta, Sand & Espresso)
       - name: hero_image
         label: Homepage Banner Photograph
         type: image
