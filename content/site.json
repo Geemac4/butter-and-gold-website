@@ -7,12 +7,26 @@
   "whatsapp": "08165309794",
   "address": "Owerri, Imo State, Nigeria",
   "opening_hours": "7:am to 10pm",
-  "logo": "",
+  "logo": "/uploads/IMG_20261212_085603_099.jpg",
   "primary_color": "#c5a36a",
   "secondary_color": "#38271f",
   "background_color": "#f8f4eb",
   "text_color": "#38271f",
-  "hero_image": "",
-  "gallery_images": [],
-  "social_links": []
+  "hero_image": "/uploads/IMG_20261127_085352_552.jpg",
+  "gallery_images": [
+    {
+      "image": "/uploads/IMG_20261209_130905_439.jpg",
+      "alt": "Tired face"
+    },
+    {
+      "image": "/uploads/IMG_20261210_171535_624.jpg",
+      "alt": "Able lighter"
+    }
+  ],
+  "social_links": [
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/immaculate.ginika"
+    }
+  ]
 }
