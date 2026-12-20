@@ -1,0 +1,38 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: products
+    label: Product Catalogue
+    type: file
+    path: content/products.json
+    fields:
+      - name: products
+        label: Products
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Product ID
+            type: string
+          - name: name
+            label: Product Name
+            type: string
+            required: true
+          - name: category
+            label: Category
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: price
+            label: Price in Naira
+            type: number
+            required: true
+          - name: image
+            label: Product Photograph
+            type: image
+          - name: featured
+            label: Feature on Website
+            type: boolean
