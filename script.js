@@ -60,8 +60,6 @@ document.addEventListener("DOMContentLoaded", function () {
     order.className = "product-order";
     order.href = "https://wa.me/2348165309794?text=" +
       encodeURIComponent("Hello Butter & Gold, I would like to order " + (product.name || "a product") + ".");
-    order.target = "_blank";
-    order.rel = "noopener";
     order.textContent = "Order on WhatsApp";
 
     details.append(category, name, description, price, order);
