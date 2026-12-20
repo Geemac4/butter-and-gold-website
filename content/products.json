@@ -12,7 +12,7 @@
       "id": "chocolate-fudge-cake",
       "name": "Chocolate Fudge Cake",
       "category": "Celebration Cakes",
-      "description": "Rich chocolate cake layered with delicious chocolate frosting. Yummy",
+      "description": "Rich chocolate cake layered with delicious chocolate frosting.",
       "price": 30000,
       "featured": true
     },
@@ -21,7 +21,7 @@
       "name": "Butter Croissants",
       "category": "Pastries",
       "description": "Delicate, flaky pastries with a rich buttery taste.",
-      "price": 5000,
+      "price": 4500,
       "featured": true
     },
     {
