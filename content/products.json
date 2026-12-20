@@ -39,7 +39,7 @@
       "description": "Our classic new arrivals",
       "price": 50000,
       "image": "/uploads/IMG_20261127_085352_552.jpg",
-      "featured": true
+      "featured": false
     }
   ]
 }
