@@ -468,3 +468,34 @@ h2 {
     height: 230px;
   }
 }
+
+
+/* OPTIONAL BUSINESS PROFILE SECTIONS */
+#business-profile-details {
+  max-width: 900px;
+  margin: 38px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  text-align: left;
+}
+
+.business-profile-item {
+  padding: 22px;
+  background: var(--white);
+  border: 1px solid var(--cream);
+  border-radius: 8px;
+}
+
+.business-profile-item h3 {
+  font-family: "Playfair Display", serif;
+  color: var(--cocoa);
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.business-profile-item p {
+  color: var(--brown);
+  font-size: 14px;
+  line-height: 1.7;
+}
