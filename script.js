@@ -1,4 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
+  const currentPage = document.body.getAttribute("data-page");
+  document.querySelectorAll(".main-nav a").forEach(function (link) {
+    const target = link.getAttribute("data-page-link");
+    if (target === currentPage) link.classList.add("active");
+  });
+  const year = document.getElementById("current-year");
+  if (year) year.textContent = new Date().getFullYear();
+
   // Keep the page navigation smooth.
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener("click", function (event) {
@@ -94,7 +102,15 @@ document.addEventListener("DOMContentLoaded", function () {
           return;
         }
         productGrid.replaceChildren();
-        data.products.forEach(function (product) {
+        const page = document.body.getAttribute("data-page");
+        const products = page === "home"
+          ? data.products.filter(function (product) { return product.featured; }).slice(0, 3)
+          : data.products;
+        if (!products.length) {
+          showMessage("Our products will be available soon.");
+          return;
+        }
+        products.forEach(function (product) {
           productGrid.appendChild(makeProductCard(product));
         });
       })
@@ -147,19 +163,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function updateVisualIdentity(site) {
     const root = document.documentElement;
-    const colourMap = {
-      "--gold": site.primary_color,
-      "--dark-gold": site.primary_color,
-      "--cocoa": site.secondary_color,
-      "--ivory": site.background_color,
-      "--white": site.background_color,
-      "--brown": site.text_color
-    };
-    Object.keys(colourMap).forEach(function (variable) {
-      const value = colourMap[variable];
-      if (value && /^#[0-9a-fA-F]{6}$/.test(value)) {
-        root.style.setProperty(variable, value);
+    const themes = {
+      elegant: {
+        "--gold": "#c5a36a", "--dark-gold": "#a7834e", "--cocoa": "#38271f",
+        "--ivory": "#f8f4eb", "--cream": "#eee5d6", "--white": "#fffdf9", "--brown": "#6b5143"
+      },
+      fresh: {
+        "--gold": "#829b78", "--dark-gold": "#587451", "--cocoa": "#263b30",
+        "--ivory": "#f5f7ef", "--cream": "#e5ebdc", "--white": "#ffffff", "--brown": "#526653"
+      },
+      bold: {
+        "--gold": "#c7a65b", "--dark-gold": "#a88435", "--cocoa": "#17263d",
+        "--ivory": "#f4f6fa", "--cream": "#e5eaf1", "--white": "#ffffff", "--brown": "#46556b"
+      },
+      warm: {
+        "--gold": "#c77b59", "--dark-gold": "#a85d3e", "--cocoa": "#452b25",
+        "--ivory": "#fbf4ec", "--cream": "#f0e2d4", "--white": "#fffdfa", "--brown": "#765548"
       }
+    };
+    const selectedTheme = themes[site.color_theme || "elegant"] || themes.elegant;
+    Object.keys(selectedTheme).forEach(function (variable) {
+      root.style.setProperty(variable, selectedTheme[variable]);
     });
 
     ["header-logo", "footer-logo"].forEach(function (id) {
