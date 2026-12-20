@@ -526,3 +526,38 @@ h2 {
 [hidden] {
   display: none !important;
 }
+
+
+/* Multi-page website layout */
+.main-nav a.active { color: var(--dark-gold); font-weight: 700; }
+.page-banner {
+  padding: 90px 7% 75px;
+  text-align: center;
+  background: var(--cream);
+}
+.page-banner h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  margin: 0 auto 18px;
+}
+.page-banner > p:last-child {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--brown);
+  font-size: 15px;
+}
+.text-link {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--dark-gold);
+  font-weight: 700;
+  border-bottom: 1px solid var(--gold);
+}
+.section-button { margin-top: 38px; }
+.about-content > p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--brown);
+}
+@media (max-width: 850px) {
+  .page-banner { padding: 65px 6% 55px; }
+}
