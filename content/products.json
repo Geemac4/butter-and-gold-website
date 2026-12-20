@@ -6,7 +6,6 @@
       "category": "Celebration Cakes",
       "description": "A soft, moist vanilla cake finished with smooth, creamy frosting.",
       "price": 25000,
-      "image": "",
       "featured": true
     },
     {
@@ -15,7 +14,6 @@
       "category": "Celebration Cakes",
       "description": "Rich chocolate cake layered with delicious chocolate frosting.",
       "price": 30000,
-      "image": "",
       "featured": true
     },
     {
@@ -24,7 +22,6 @@
       "category": "Pastries",
       "description": "Delicate, flaky pastries with a rich buttery taste.",
       "price": 5000,
-      "image": "",
       "featured": true
     },
     {
@@ -33,8 +30,16 @@
       "category": "Cupcakes",
       "description": "Beautiful red velvet cupcakes topped with cream cheese frosting.",
       "price": 3500,
-      "image": "",
-      "featured": false
+      "featured": true
+    },
+    {
+      "id": "Test-product",
+      "name": "New arrivals",
+      "category": "Classic",
+      "description": "Our classic new arrivals",
+      "price": 50000,
+      "image": "/uploads/IMG_20261127_085352_552.jpg",
+      "featured": true
     }
   ]
 }
