@@ -1,35 +1,11 @@
 {
   "products": [
     {
-      "id": "classic-vanilla-cake",
-      "name": "Classic Vanilla Cake",
-      "category": "Celebration Cakes",
-      "description": "A soft, moist vanilla cake finished with smooth, creamy frosting.",
-      "price": 25000,
-      "featured": true
-    },
-    {
-      "id": "chocolate-fudge-cake",
-      "name": "Chocolate Fudge Cake",
-      "category": "Celebration Cakes",
-      "description": "Rich chocolate cake layered with delicious chocolate frosting.",
-      "price": 30000,
-      "featured": true
-    },
-    {
-      "id": "butter-croissants",
-      "name": "Butter Croissants",
-      "category": "Pastries",
-      "description": "Delicate, flaky pastries with a rich buttery taste.",
-      "price": 4500,
-      "featured": true
-    },
-    {
-      "id": "red-velvet-cupcakes",
-      "name": "Red Velvet Cupcakes",
-      "category": "Cupcakes",
-      "description": "Beautiful red velvet cupcakes topped with cream cheese frosting.",
-      "price": 4000,
+      "id": "sample-product-1",
+      "name": "Your First Product or Service",
+      "category": "Category",
+      "description": "Add a short description of this product or service.",
+      "price": 0,
       "featured": true
     }
   ]
