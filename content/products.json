@@ -5,7 +5,6 @@
       "name": "Your First Product or Service",
       "category": "Category",
       "description": "Add a short description of this product or service.",
-      "price": 0,
       "featured": true
     }
   ]
