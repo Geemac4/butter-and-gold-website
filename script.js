@@ -50,11 +50,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   let businessInfo = {
     business_name: "our business",
-    whatsapp: "08165309794"
+    whatsapp: ""
   };
 
   function getWhatsAppNumber(number) {
     let digits = String(number || "").replace(/\D/g, "");
+    if (!digits) return "";
     if (digits.startsWith("0")) digits = "234" + digits.slice(1);
     else if (!digits.startsWith("234")) digits = "234" + digits;
     return digits;
@@ -99,9 +100,14 @@ document.addEventListener("DOMContentLoaded", function () {
     order.className = "product-order";
     const message = "Hello " + (businessInfo.business_name || "there") +
       ", I would like to order " + (product.name || "a product") + ".";
-    order.href = "https://wa.me/" + getWhatsAppNumber(businessInfo.whatsapp) +
-      "?text=" + encodeURIComponent(message);
-    order.textContent = "Order on WhatsApp";
+    const whatsappNumber = getWhatsAppNumber(businessInfo.whatsapp);
+    if (whatsappNumber) {
+      order.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+      order.textContent = "Enquire on WhatsApp";
+    } else {
+      order.href = "contact.html";
+      order.textContent = "Make an Enquiry";
+    }
 
     details.append(category, name, description, price, order);
     card.appendChild(details);
@@ -171,6 +177,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (heroDescription) heroDescription.textContent = description;
     }
 
+    const aboutHeading = document.getElementById("about-heading");
+    if (aboutHeading && site.business_name) aboutHeading.textContent = "About " + site.business_name;
+    const aboutIntro = document.getElementById("about-intro");
+    if (aboutIntro && site.about) aboutIntro.textContent = site.about;
+
     const pageTitle = document.getElementById("page-title");
     if (pageTitle && (businessName || descriptor)) {
       pageTitle.textContent = [businessName, descriptor].filter(Boolean).join(" | ");
@@ -203,6 +214,17 @@ document.addEventListener("DOMContentLoaded", function () {
     const selectedTheme = themes[site.color_theme || "elegant"] || themes.elegant;
     Object.keys(selectedTheme).forEach(function (variable) {
       root.style.setProperty(variable, selectedTheme[variable]);
+    });
+    const customColours = {
+      "--cocoa": site.brand_primary,
+      "--gold": site.brand_secondary,
+      "--dark-gold": site.brand_accent,
+      "--ivory": site.brand_background,
+      "--cream": site.brand_surface
+    };
+    Object.keys(customColours).forEach(function (variable) {
+      const value = String(customColours[variable] || "").trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(value)) root.style.setProperty(variable, value);
     });
 
     ["header-logo", "footer-logo"].forEach(function (id) {
@@ -252,8 +274,13 @@ document.addEventListener("DOMContentLoaded", function () {
   function updateContactDetails(site) {
     const whatsappNumber = getWhatsAppNumber(site.whatsapp || site.phone);
     const contactLink = document.getElementById("contact-whatsapp");
-    if (contactLink && whatsappNumber) {
-      contactLink.href = "https://wa.me/" + whatsappNumber;
+    if (contactLink) {
+      if (whatsappNumber) {
+        contactLink.href = "https://wa.me/" + whatsappNumber;
+        contactLink.hidden = false;
+      } else {
+        contactLink.hidden = true;
+      }
     }
 
     const address = site.address || "";
