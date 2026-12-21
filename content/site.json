@@ -1,11 +1,17 @@
 {
-  "business_name": "Butter & Gold",
-  "descriptor": "Bakehouse & Patisserie",
-  "tagline": "Made for life's sweetest moments.",
-  "description": "Beautifully made cakes, delicate pastries and delicious treats for the moments worth celebrating.",
-  "phone": "08165309794",
-  "whatsapp": "08165309794",
-  "address": "Owerri, Imo State, Nigeria",
-  "opening_hours": "7:am to 10pm",
-  "color_theme": "elegant"
+  "business_name": "Your Business Name",
+  "descriptor": "Your Business Type",
+  "tagline": "Your business. Your story. Your next step.",
+  "description": "Discover what we do, explore our products and services, and get in touch.",
+  "phone": "",
+  "whatsapp": "",
+  "address": "",
+  "opening_hours": "",
+  "color_theme": "elegant",
+  "about": "We are committed to providing quality products and services that make a positive difference to our customers.",
+  "vision": "",
+  "mission": "",
+  "core_values": "",
+  "gallery_images": [],
+  "social_links": []
 }
