@@ -29,7 +29,6 @@ content:
           - name: price
             label: Price in Naira
             type: number
-            required: true
           - name: image
             label: Product Photograph
             type: image
@@ -83,6 +82,26 @@ content:
       - name: logo
         label: Business Logo
         type: image
+      - name: brand_primary
+        label: Brand Primary Colour (Hex)
+        type: string
+        description: Optional hex colour, for example #173B2F.
+      - name: brand_secondary
+        label: Brand Secondary Colour (Hex)
+        type: string
+        description: Optional hex colour, for example #D5B56A.
+      - name: brand_accent
+        label: Brand Accent Colour (Hex)
+        type: string
+        description: Optional hex colour, for example #A7834E.
+      - name: brand_background
+        label: Website Background Colour (Hex)
+        type: string
+        description: Optional hex colour, for example #F8F4EB.
+      - name: brand_surface
+        label: Section Background Colour (Hex)
+        type: string
+        description: Optional hex colour, for example #EEE5D6.
       - name: color_theme
         label: Website Colour Theme
         type: select
