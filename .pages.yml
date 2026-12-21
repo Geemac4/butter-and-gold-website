@@ -7,6 +7,7 @@ content:
     label: Product Catalogue
     type: file
     path: content/products.json
+    operations: false
     fields:
       - name: products
         label: Products
@@ -37,23 +38,11 @@ content:
             type: boolean
 
   - name: site
-    label: Business Information
+    label: Business Contact & Updates
     type: file
     path: content/site.json
+    operations: false
     fields:
-      - name: business_name
-        label: Business Name
-        type: string
-        required: true
-      - name: descriptor
-        label: Business Type
-        type: string
-      - name: tagline
-        label: Tagline
-        type: string
-      - name: description
-        label: Business Description
-        type: text
       - name: phone
         label: Phone Number
         type: string
@@ -66,71 +55,9 @@ content:
       - name: opening_hours
         label: Opening Hours
         type: string
-      - name: about
-        label: About Us
+      - name: description
+        label: Short Business Description
         type: text
-      - name: vision
-        label: Vision
-        type: text
-      - name: mission
-        label: Mission
-        type: text
-      - name: core_values
-        label: Core Values
-        type: text
-
-      - name: logo
-        label: Business Logo
-        type: image
-      - name: brand_primary
-        label: Brand Primary Colour (Hex)
-        type: string
-        description: Optional hex colour, for example #173B2F.
-      - name: brand_secondary
-        label: Brand Secondary Colour (Hex)
-        type: string
-        description: Optional hex colour, for example #D5B56A.
-      - name: brand_accent
-        label: Brand Accent Colour (Hex)
-        type: string
-        description: Optional hex colour, for example #A7834E.
-      - name: brand_background
-        label: Website Background Colour (Hex)
-        type: string
-        description: Optional hex colour, for example #F8F4EB.
-      - name: brand_surface
-        label: Section Background Colour (Hex)
-        type: string
-        description: Optional hex colour, for example #EEE5D6.
-      - name: color_theme
-        label: Website Colour Theme
-        type: select
-        default: elegant
-        description: Choose a ready-made colour palette for the website.
-        options:
-          values:
-            - name: elegant
-              label: Elegant (Ivory, Champagne Gold & Cocoa)
-            - name: fresh
-              label: Fresh (Sage, Cream & Forest)
-            - name: bold
-              label: Bold (Navy, White & Gold)
-            - name: warm
-              label: Warm (Terracotta, Sand & Espresso)
-      - name: hero_image
-        label: Homepage Banner Photograph
-        type: image
-      - name: gallery_images
-        label: Gallery Photographs
-        type: object
-        list: true
-        fields:
-          - name: image
-            label: Photograph
-            type: image
-          - name: alt
-            label: Image Description
-            type: string
       - name: social_links
         label: Social Media Links
         type: object
@@ -142,3 +69,18 @@ content:
           - name: url
             label: Profile URL
             type: string
+      - name: gallery_images
+        label: Gallery Photographs
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Photograph
+            type: image
+          - name: alt
+            label: Image Description
+            type: string
+
+settings:
+  content:
+    merge: true
